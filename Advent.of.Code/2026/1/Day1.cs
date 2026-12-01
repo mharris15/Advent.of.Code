@@ -74,9 +74,9 @@ namespace Advent.of.Code._2026
             long answer = 1;
             for (int i = 0; i < howMany; i++)
             {
-                var mostCommon = remaining.MinBy(x => x.Value);
-                remaining.Remove(mostCommon.Key);
-                answer *= mostCommon.Key;
+                var leastCommon = remaining.MinBy(x => x.Value);
+                remaining.Remove(leastCommon.Key);
+                answer *= leastCommon.Key;
             }
             return answer;
         }
