@@ -1,18 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Runtime.CompilerServices;
-using System.Reflection;
-using System.Reflection.Metadata;
-using System.Xml.Linq;
-using System.Collections.Specialized;
-using Microsoft.Win32;
-
-namespace Advent.of.Code._2022
+﻿namespace Advent.of.Code._2022
 {
     //var input = File.ReadAllText("input.txt")
     //        .Split(' ', '\r', '\n').
@@ -23,7 +9,6 @@ namespace Advent.of.Code._2022
         {
             Part1(input);
             Part2(input);
-
         }
 
         private static void Part1(string[] input)
@@ -38,7 +23,6 @@ namespace Advent.of.Code._2022
                 if (cycle == 20 || cycle == 60 || cycle == 100 || cycle == 140 || cycle == 180 || cycle == 220)
                 {
                     signalStrength += (register * cycle);
-
                 }
 
                 if ((line.ToString().Contains("addx") && previousInstruction != "addx") || line.ToString().Contains("coop"))
@@ -49,17 +33,13 @@ namespace Advent.of.Code._2022
                 {
                     register += Int32.Parse(line.ToString());
                     previousInstruction = line.ToString();
-
                 }
-
 
             }
             Console.WriteLine("Part 1: " + signalStrength);
-
         }
         private static void Part2(string[] input)
         {
-
             int cycle = 0;
             int register = 1;
             int signalStrength = 0;
@@ -93,20 +73,8 @@ namespace Advent.of.Code._2022
                     register += int.Parse(instruction);
                     previousInstruction = instruction;
                 }
-
             }
         }
-
     }
 
-
-        }
-
-
-
-
-
-
-   
-
-
+}

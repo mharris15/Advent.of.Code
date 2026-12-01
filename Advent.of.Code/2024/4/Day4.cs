@@ -1,11 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2024
 {
@@ -13,9 +6,9 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/4
     /// </summary>
     [Advent("Ceres Search", Difficulty.Easy)]
-    public class Day4 : Day
+    internal sealed class Day4 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int wordCount = 0;
             int width = input[0].Length;
@@ -36,7 +29,6 @@ namespace Advent.of.Code._2024
                 {
                     map[i, j] = lines[j][i];
                 }
-
             }
 
             string[] targets = { "XMAS", "SAMX" };
@@ -46,19 +38,15 @@ namespace Advent.of.Code._2024
                 {
                     for (int col = 0; col < map.GetLength(1); col++)
                     {
-
                         wordCount += GetWordCount(map, row, col, target);
-
                     }
                 }
             }
-            Console.WriteLine($"Part 1: {wordCount}");
+            return wordCount;
         }
 
-                  
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
-
             int wordCount = 0;
             int width = input[0].Length;
             int height = 0;
@@ -78,19 +66,16 @@ namespace Advent.of.Code._2024
                 {
                     map[i, j] = lines[j][i];
                 }
-
             }
 
-                for (int row = 0; row < map.GetLength(0); row++)
+            for (int row = 0; row < map.GetLength(0); row++)
+            {
+                for (int col = 0; col < map.GetLength(1); col++)
                 {
-                    for (int col = 0; col < map.GetLength(1); col++)
-                    {
-
-                        wordCount += GetXMASCount(map, row, col);
-
-                    }
+                    wordCount += GetXMASCount(map, row, col);
                 }
-            Console.WriteLine($"Part 2: {wordCount}");
+            }
+            return wordCount;
         }
         public static int GetXMASCount(char[,] grid, int row, int col)
         {
@@ -102,14 +87,15 @@ namespace Advent.of.Code._2024
             var c3 = CharAt(row + 2, col, grid);
             var c4 = CharAt(row + 2, col + 2, grid);
 
-            if(c0 == 'M' && c1 == 'S' && c2=='A' && c3 =='M' && c4 =='S') {
-                count++;
-            }
-            if(c0 == 'M' && c1 == 'M' && c2 == 'A' && c3 == 'S' && c4 == 'S')
+            if (c0 == 'M' && c1 == 'S' && c2 == 'A' && c3 == 'M' && c4 == 'S')
             {
                 count++;
             }
-             if(c0 == 'S' && c1 == 'S' && c2 == 'A' && c3 == 'M' && c4 == 'M')
+            if (c0 == 'M' && c1 == 'M' && c2 == 'A' && c3 == 'S' && c4 == 'S')
+            {
+                count++;
+            }
+            if (c0 == 'S' && c1 == 'S' && c2 == 'A' && c3 == 'M' && c4 == 'M')
             {
                 count++;
             }
@@ -131,7 +117,7 @@ namespace Advent.of.Code._2024
             var ch2 = CharAt(row, col + 2, grid);
             var ch3 = CharAt(row, col + 3, grid);
 
-            if($"{c0}{ch1}{ch2}{ch3}" == word)
+            if ($"{c0}{ch1}{ch2}{ch3}" == word)
             {
                 count++;
             }
@@ -170,11 +156,9 @@ namespace Advent.of.Code._2024
         {
             if (x < grid.GetLength(0) && x >= 0 && y < grid.GetLength(1) && y >= 0)
             {
-                return grid[x,y];
+                return grid[x, y];
             }
             return '0';
         }
     }
-
-
 }

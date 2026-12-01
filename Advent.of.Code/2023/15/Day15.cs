@@ -1,10 +1,5 @@
-﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+﻿using System.Text.RegularExpressions;
+using Advent.of.Code.Attributes;
 
 namespace Advent.of.Code._2023
 {
@@ -12,8 +7,7 @@ namespace Advent.of.Code._2023
     /// Day Link: https://adventofcode.com/2023/day/15
     /// </summary>
     [Advent("Lens Library", Difficulty.Easy)]
-
-    internal class Day15 : Day
+    internal sealed class Day15 : Day
     {
         private class Lens
         {
@@ -65,14 +59,14 @@ namespace Advent.of.Code._2023
 
             return focusingPower;
         }
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             var resultSum = 0;
             var steps = input[0].Split(",").ToList();
             foreach (string step in steps)
             {
-                var currentValue =  0;
-                foreach(char c in step)
+                var currentValue = 0;
+                foreach (char c in step)
                 {
                     int asciiValue = (int)c;
                     currentValue += asciiValue;
@@ -81,9 +75,9 @@ namespace Advent.of.Code._2023
                 }
                 resultSum += currentValue;
             }
-            Console.WriteLine("Part 1: " + resultSum);
+            return resultSum;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             var labelRegex = new Regex(@"[^-=]+");
             var boxes = Enumerable.Range(0, 256).ToDictionary(n => n, _ => new List<Lens>());
@@ -96,7 +90,7 @@ namespace Advent.of.Code._2023
 
                 PerformInstruction(boxes[boxId], label, instruction);
             }
-            Console.WriteLine("Part 2: " + boxes.Sum(GetBoxFocusingPower));
+            return boxes.Sum(GetBoxFocusingPower);
         }
     }
 }

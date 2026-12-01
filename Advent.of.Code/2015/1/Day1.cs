@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2015
 {
@@ -11,28 +6,27 @@ namespace Advent.of.Code._2015
     /// Day Link: https://adventofcode.com/2015/day/1
     /// </summary>
     [Advent("Not Quite Lisp", Difficulty.Easy)]
-    internal class Day1 : Day
+    internal sealed class Day1 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
-            var floor = 0; 
+            var floor = 0;
             var s = input[0];
-            foreach(char c in s)
+            foreach (char c in s)
             {
-                if(c == '(')
+                if (c == '(')
                 {
                     floor++;
                 }
-                if(c == ')')
+                if (c == ')')
                 {
                     floor--;
                 }
-
             }
 
-            Console.WriteLine("Part 1: " + floor);
+            return floor;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             var floor = 0;
             var index = 1;
@@ -47,15 +41,13 @@ namespace Advent.of.Code._2015
                 {
                     floor--;
                 }
-                if(floor == -1)
+                if (floor == -1)
                 {
                     break;
                 }
                 index++;
-                
-
             }
-            Console.WriteLine("Part 2: " + index);
+            return index;
         }
     }
 }

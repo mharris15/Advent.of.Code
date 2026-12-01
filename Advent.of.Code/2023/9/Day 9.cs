@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
@@ -11,9 +6,8 @@ namespace Advent.of.Code._2023
     /// Day Link: https://adventofcode.com/2023/day/9
     /// </summary>
     [Advent("Mirage Maintenance", Difficulty.Easy)]
-    public class Day9 : Day
+    internal sealed class Day9 : Day
     {
-
         static int NextTerm(IEnumerable<int> arr)
         {
             var reduced = arr.Zip(arr.Skip(1), (a, b) => b - a);
@@ -24,18 +18,24 @@ namespace Advent.of.Code._2023
             return reduced.Last() + NextTerm(reduced);
         }
 
-        protected override void Part1(string[] input)
+        static List<int[]> ReadSequences()
         {
-            var arrs = File.ReadAllLines("C:\\Users\\micha\\Desktop\\Programming\\.repo\\Advent.of.Code\\Advent.of.Code\\Data\\2023\\day_9_input.txt")
+            return File.ReadAllLines("C:\\Users\\micha\\Desktop\\Programming\\.repo\\Advent.of.Code\\Advent.of.Code\\Data\\2023\\day_9_input.txt")
                       .Select(l => l.Trim().Split(' ').Select(n => int.Parse(n)).ToArray()).ToList();
-
-            Console.WriteLine($"P1: {arrs.Select(arr => arr.Last() + NextTerm(arr)).Sum()}");
-            Console.WriteLine($"P2: {arrs.Select(a => a.Reverse()).Select(arr => arr.Last() + NextTerm(arr)).Sum()}");
         }
-        protected override void Part2(string[] input)
-        {
 
-            Console.WriteLine("Part 2: ");
+        protected override object? Part1(string[] input)
+        {
+            var arrs = ReadSequences();
+
+            return arrs.Select(arr => arr.Last() + NextTerm(arr)).Sum();
+        }
+
+        protected override object? Part2(string[] input)
+        {
+            var arrs = ReadSequences();
+
+            return arrs.Select(a => a.Reverse()).Select(arr => arr.Last() + NextTerm(arr)).Sum();
         }
     }
 }

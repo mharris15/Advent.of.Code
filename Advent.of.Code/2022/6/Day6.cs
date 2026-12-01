@@ -1,15 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Runtime.CompilerServices;
-
-namespace Advent.of.Code._2022
+﻿namespace Advent.of.Code._2022
 {
-
     class Day6
     {
         public void Run()
@@ -20,10 +10,10 @@ namespace Advent.of.Code._2022
             int stringSize = textLines[0].Length;
             int size = 14;
             int marker = 0;
-            while(startIndex + size < stringSize)
+            while (startIndex + size < stringSize)
             {
                 string uniqueSubString = textLines[0].ToString().Substring(startIndex, size);
-                if(uniqueCharacters(uniqueSubString))
+                if (uniqueCharacters(uniqueSubString))
                 {
                     marker = startIndex + size;
                     break;
@@ -32,7 +22,6 @@ namespace Advent.of.Code._2022
                 {
                     startIndex++;
                 }
-
             }
             Console.WriteLine("Marker for 4: " + marker);
         }

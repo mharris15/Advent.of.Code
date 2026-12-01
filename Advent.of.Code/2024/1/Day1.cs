@@ -6,14 +6,14 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/1
     /// </summary>
     [Advent("Historian Hysteria", Difficulty.Easy)]
-    public class Day1 : Day
+    internal sealed class Day1 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int totalDistance = 0;
             List<int> leftList = new List<int>();
             List<int> rightList = new List<int>();
-            foreach (var line in input) 
+            foreach (var line in input)
             {
                 var splitLine = line.Split(" ");
                 leftList.Add(Int32.Parse(splitLine[0]));
@@ -27,11 +27,11 @@ namespace Advent.of.Code._2024
                 totalDistance += Math.Abs(leftList[i] - rightList[i]);
             }
 
-            Console.WriteLine($"Part 1: {totalDistance}");
+            return totalDistance;
             //AdventOfCodeUtility.service.SubmitAnswerAsync("2024", "1", "Answer", "1").GetAwaiter().GetResult();
         }
 
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int similarityScore = 0;
             List<int> leftList = new List<int>();
@@ -50,7 +50,7 @@ namespace Advent.of.Code._2024
                 similarityScore += leftList[i] * rightList.Count(x => x == leftList[i]);
             }
 
-            Console.WriteLine($"Part 2: {similarityScore}");
+            return similarityScore;
             //AdventOfCodeUtility.service.SubmitAnswerAsync("2024", "1", "Answer", "1").GetAwaiter().GetResult();
         }
     }

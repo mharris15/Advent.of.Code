@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2024
 {
@@ -11,10 +6,10 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/2
     /// </summary>
     [Advent("Red-Nosed Reports", Difficulty.Easy)]
-    public class Day2 : Day
+    internal sealed class Day2 : Day
     {
         // Check how many lists are monotonic
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int safe = 0;
             foreach (var line in input)
@@ -22,15 +17,15 @@ namespace Advent.of.Code._2024
                 bool asc = true;
                 bool desc = true;
                 var list = line.Split(" ");
-                for(int i=0; i<list.Length - 1; i++)
+                for (int i = 0; i < list.Length - 1; i++)
                 {
-                    if(i != 0)
+                    if (i != 0)
                     {
-                        int z = int.Parse(list[i-1]);
+                        int z = int.Parse(list[i - 1]);
                     }
                     int x = int.Parse(list[i]);
-                    int y = int.Parse(list[i+1]);
-                    if (Math.Abs(x - y) > 3 || Math.Abs(x-y) < 1)
+                    int y = int.Parse(list[i + 1]);
+                    if (Math.Abs(x - y) > 3 || Math.Abs(x - y) < 1)
                     {
                         asc = false;
                         desc = false;
@@ -48,11 +43,10 @@ namespace Advent.of.Code._2024
                 {
                     safe++;
                 }
-
             }
-            Console.WriteLine($"Part 1: {safe}");
+            return safe;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int safe = 0;
             foreach (var line in input)
@@ -106,7 +100,7 @@ namespace Advent.of.Code._2024
                     safe++;
             }
 
-            Console.WriteLine($"Part 2: {safe}");
+            return safe;
         }
     }
 }

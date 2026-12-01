@@ -1,25 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-
-namespace Advent.of.Code._2022
+﻿namespace Advent.of.Code._2022
 {
     class Day2
     {
         public void Run()
         {
-
             #region Init
             var textLines = File.ReadAllLines("C:\\Users\\MichaelHarris\\OneDrive - Agility Partners\\Documents\\repos\\Internal\\Advent\\Advent.of.Code\\Advent.of.Code\\Data\\2022\\day_2_input.txt");
- 
+
             int score = 0;
             int secretScore = 0;
-
-
-
 
             #endregion
 
@@ -27,7 +16,7 @@ namespace Advent.of.Code._2022
             foreach (var line in textLines)
             {
                 // Win
-                if(line.Contains("A Y") || line.Contains("B Z") || line.Contains("C X"))
+                if (line.Contains("A Y") || line.Contains("B Z") || line.Contains("C X"))
                 {
                     score += 6;
                 }
@@ -42,7 +31,6 @@ namespace Advent.of.Code._2022
                 if (line.Contains("X"))
                 {
                     score += 1;
-                    
                 }
                 // Paper
                 if (line.Contains("Y"))

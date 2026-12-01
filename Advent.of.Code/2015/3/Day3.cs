@@ -1,10 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2015
 {
@@ -12,10 +6,9 @@ namespace Advent.of.Code._2015
     /// Day Link: https://adventofcode.com/2015/day/3
     /// </summary>
     [Advent("Perfectly Spherical Houses in a Vacuum", Difficulty.Easy)]
-    internal class Day3 : Day
+    internal sealed class Day3 : Day
     {
-  
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int x = 0;
             int y = 0;
@@ -25,35 +18,34 @@ namespace Advent.of.Code._2015
             string house;
 
             string line = input[0];
-                foreach(char c in line)
+            foreach (char c in line)
+            {
+                switch (c)
                 {
-                    switch(c)
-                    {
-                        case '^':
-                            y += 1;
-                            break;
-                        case '>':
-                            x += 1;
-                            break;
-                        case '<':
-                            x -= 1;
-                            break;
-                        case 'v':
-                            y -= 1;
-                            break;
-                    }
+                    case '^':
+                        y += 1;
+                        break;
+                    case '>':
+                        x += 1;
+                        break;
+                    case '<':
+                        x -= 1;
+                        break;
+                    case 'v':
+                        y -= 1;
+                        break;
+                }
 
                 house = String.Format("{0} {1}", x, y);
                 if (!houses.Contains(house))
                 {
                     houses.Add(house);
                 }
-                }
-            
+            }
 
-            Console.WriteLine("Part 1: " + houses.Count);
+            return houses.Count;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int x = 0;
             int y = 0;
@@ -85,7 +77,6 @@ namespace Advent.of.Code._2015
                         case 'v':
                             robotY -= 1;
                             break;
-
                     }
                     house = String.Format("{0} {1}", robotX, robotY);
                 }
@@ -105,17 +96,16 @@ namespace Advent.of.Code._2015
                         case 'v':
                             y -= 1;
                             break;
-
                     }
                     house = String.Format("{0} {1}", x, y);
                 }
-                    if (!houses.Contains(house))
-                    {
-                        houses.Add(house);
-                    }
+                if (!houses.Contains(house))
+                {
+                    houses.Add(house);
+                }
                 isRobot = !isRobot;
-             }
-            Console.WriteLine("Part 2: " + houses.Count);
+            }
+            return houses.Count;
         }
     }
 }

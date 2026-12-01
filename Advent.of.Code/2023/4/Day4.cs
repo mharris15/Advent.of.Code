@@ -1,21 +1,14 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
     /// <summary>
-    /// Day 4: Scratchcards: https://adventofcode.com/2023/day/4
+    /// Day Link: https://adventofcode.com/2023/day/4
     /// </summary>
     [Advent("Scratchcards", Difficulty.Medium)]
-    public class Day4 : Day
+    internal sealed class Day4 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int index = 1;
             int totalPoints = 0;
@@ -31,11 +24,10 @@ namespace Advent.of.Code._2023
                     totalPoints += 1 * (int)(Math.Pow(2, (double)MatchesCount - 1));
                 }
                 index++;
-
             }
-            Console.WriteLine("Part 1: " + totalPoints);
+            return totalPoints;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int[] cardCount = new int[input.Length];
             for (int i = 0; i < cardCount.Length; i++)
@@ -65,11 +57,7 @@ namespace Advent.of.Code._2023
                 }
             }
 
-
-            Console.WriteLine("Part 2: " + cardCount.Sum());
+            return cardCount.Sum();
         }
-
-
     }
 }
-

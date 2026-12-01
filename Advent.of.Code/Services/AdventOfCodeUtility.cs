@@ -4,22 +4,22 @@ namespace Advent.of.Code.Services
     public static class AdventOfCodeUtility
     {
         private static readonly AdventOfCodeService service = new();
-        private static string _year;
-        private static string _day;
+        private static int _year;
+        private static int _day;
         private static string _filePath;
 
-        public static string GetFilePath(string year, string day)
+        public static string GetFilePath(int year, int day)
         {
             string solutionDirectory = GetSolutionDirectory();
-            string directoryPath = Path.Combine(solutionDirectory, year, day);
-            return Path.Combine(directoryPath, $"input.txt");
+            string directoryPath = Path.Combine(solutionDirectory, year.ToString(), day.ToString());
+            return Path.Combine(directoryPath, "input.txt");
         }
 
-        public static async Task WriteNewDayFile(string year, string day, string filePath)
+        public static async Task WriteNewDayFile(int year, int day, string filePath)
         {
             if (!File.Exists(filePath))
             {
-                string day_input = await service.GetInputForDayAsync(int.Parse(year), int.Parse(day));
+                string day_input = await service.GetInputForDayAsync(year, day);
                 await File.WriteAllTextAsync(filePath, day_input);
             }
         }
@@ -30,12 +30,13 @@ namespace Advent.of.Code.Services
             string currentDirectory = AppDomain.CurrentDomain.BaseDirectory;
             DirectoryInfo directory = new(currentDirectory);
 
-            while (directory != null && directory.Name != "Advent.of.Code") { directory = directory.Parent!; }
+            while (directory != null && directory.Name != "Advent.of.Code")
+            { directory = directory.Parent!; }
             return directory?.FullName!;
         }
 
         public static void Execute() => service.RunDay(_year, _day, ReadText(_filePath));
-        public static void Initialize(string year, string day)
+        public static void Initialize(int year, int day)
         {
             _year = year;
             _day = day;

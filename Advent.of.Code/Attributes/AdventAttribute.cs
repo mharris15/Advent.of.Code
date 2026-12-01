@@ -1,5 +1,4 @@
-﻿
-namespace Advent.of.Code.Attributes
+﻿namespace Advent.of.Code.Attributes
 {
     [AttributeUsage(validOn: AttributeTargets.Class)]
     public class AdventAttribute : Attribute

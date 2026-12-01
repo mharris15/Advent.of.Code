@@ -1,16 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Runtime.CompilerServices;
-using System.Reflection;
-
-namespace Advent.of.Code._2022
+﻿namespace Advent.of.Code._2022
 {
-
     public static class Day7
     {
         public static int ProcessPart1(string[] input)
@@ -172,5 +161,3 @@ namespace Advent.of.Code._2022
         }
     }
 }
-
-

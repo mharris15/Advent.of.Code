@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
@@ -11,10 +6,10 @@ namespace Advent.of.Code._2023
     /// Day Link: https://adventofcode.com/2023/day/8
     /// </summary>
     [Advent("Haunted Wasteland", Difficulty.Medium)]
-    public class Day8 : Day
+    internal sealed class Day8 : Day
     {
-       // public static readonly string Instructions = "LR";
-         public static readonly string Instructions = "LRRLRRRLRLRLLRRLRLRLLRLRLRLLLLRRRLLRRRLRRRLRRRLLRLLRLRRLRLRLRRRLLLLRRLRLRRLRRLLRRRLRRLRLRRLRRLRRLRRLRLLRRLRRLLLLRLRLRRLLRRLLRRLRLLRLRRLRRLRRLRRRLRRLLLRRLRRRLRLRRRLLRLRRLRRRLRRLLRRRLRRLRLLRRLLRRLRRLRRRLRRLLRRLRRRLRLRLRLRLRLRRLRRLLRRRLRLRRLRRRLRLRLRLRLRLRRRLRRLRRRLLRRLRLLRRRLRRLRLLLLRRRLRRLRRRR";
+        // public static readonly string Instructions = "LR";
+        public static readonly string Instructions = "LRRLRRRLRLRLLRRLRLRLLRLRLRLLLLRRRLLRRRLRRRLRRRLLRLLRLRRLRLRLRRRLLLLRRLRLRRLRRLLRRRLRRLRLRRLRRLRRLRRLRLLRRLRRLLLLRLRLRRLLRRLLRRLRLLRLRRLRRLRRLRRRLRRLLLRRLRRRLRLRRRLLRLRRLRRRLRRLLRRRLRRLRLLRRLLRRLRRLRRRLRRLLRRLRRRLRLRLRLRLRLRRLRRLLRRRLRLRRLRRRLRLRLRLRLRLRRRLRRLRRRLLRRLRLLRRRLRRLRLLLLRRRLRRLRRRR";
         public static readonly string StartingNode = "AAA";
         public static readonly string GoalNode = "ZZZ";
 
@@ -50,8 +45,8 @@ namespace Advent.of.Code._2023
         {
             string node = startingNode;
             int stepCounter = 0;
-            while(!node.ElementAt(node.Length - 1).ToString().Contains("Z"))
-           // while (node != GoalNode)
+            while (!node.ElementAt(node.Length - 1).ToString().Contains("Z"))
+            // while (node != GoalNode)
             {
                 for (int i = 0; i < Instructions.Length; i++)
                 {
@@ -73,8 +68,8 @@ namespace Advent.of.Code._2023
                         break;
                     }
                 }
-                if(node.ElementAt(node.Length - 1).ToString().Contains("Z"))
-               // if (node == GoalNode)
+                if (node.ElementAt(node.Length - 1).ToString().Contains("Z"))
+                // if (node == GoalNode)
                 {
                     break;
                 }
@@ -106,32 +101,31 @@ namespace Advent.of.Code._2023
             }
             return result;
         }
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             Dictionary<string, Node> Network = CreateNetwork(input);
-            
 
-         //   Console.WriteLine("Part 1: " + StepCount(StartingNode,Network));
+            // return StepCount(StartingNode, Network);
+            return null;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
-            
             Dictionary<string, Node> Network = CreateNetwork(input);
             List<string> StartingNodes = new List<string>();
             List<int> StepCounts = new List<int>();
             foreach (string node in Network.Keys)
             {
-                if(node.ElementAt(node.Length-1).ToString().Contains("A"))
+                if (node.ElementAt(node.Length - 1).ToString().Contains("A"))
                 {
                     StartingNodes.Add(node);
                 }
             }
-            foreach(string node in StartingNodes)
+            foreach (string node in StartingNodes)
             {
                 StepCounts.Add(StepCount(node, Network));
             }
 
-            Console.WriteLine("Part 2: " + LCM(StepCounts));
+            return LCM(StepCounts);
         }
     }
 }

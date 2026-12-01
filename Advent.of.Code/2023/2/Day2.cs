@@ -1,43 +1,37 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
     /// <summary>
-    /// Day 2: Cube Conundrum: https://adventofcode.com/2023/day/2
+    /// Day Link: https://adventofcode.com/2023/day/2
     /// </summary>
-
     [Advent("Cube Conundrum", Difficulty.Easy)]
-    public class Day2 : Day
+    internal sealed class Day2 : Day
     {
-        static readonly int Red_Cube_Max  = 12;
+        static readonly int Red_Cube_Max = 12;
         static readonly int Green_Cube_Max = 13;
         static readonly int Blue_Cube_Max = 14;
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int index = 1;
             int sumID = 0;
-            foreach(string line in input)
+            foreach (string line in input)
             {
                 bool gamePossible = true;
                 string Updatedline = line.Replace("Game " + index.ToString() + ":", "").Trim();
                 string[] gameArray = Updatedline.Split("; ");
-                foreach(string singleGame in gameArray)
+                foreach (string singleGame in gameArray)
                 {
                     string[] draw = singleGame.Split(", ");
-                    foreach(string pull in draw)
+                    foreach (string pull in draw)
                     {
                         string[] singlePull = pull.Split(" ");
-                        switch(singlePull[1])
+                        switch (singlePull[1])
                         {
                             case "blue":
-                                if(Int32.Parse(singlePull[0]) > Blue_Cube_Max)
+                                if (Int32.Parse(singlePull[0]) > Blue_Cube_Max)
                                 {
-                                    gamePossible= false;
+                                    gamePossible = false;
                                 }
                                 break;
 
@@ -54,9 +48,8 @@ namespace Advent.of.Code._2023
                                     gamePossible = false;
                                 }
                                 break;
-
                         }
-                        if(!gamePossible)
+                        if (!gamePossible)
                         { break; }
                     }
                     if (!gamePossible)
@@ -68,10 +61,10 @@ namespace Advent.of.Code._2023
                 }
                 index++;
             }
-   
-            Console.WriteLine("Part 1: " + sumID);
+
+            return sumID;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int index = 1;
             int sumPower = 0;
@@ -112,14 +105,13 @@ namespace Advent.of.Code._2023
                                 }
                                 break;
                         }
-
                     }
 
                 }
-                    sumPower += (maxBlue * maxRed * maxGreen);
+                sumPower += (maxBlue * maxRed * maxGreen);
                 index++;
             }
-            Console.WriteLine("Part 2: " + sumPower);
+            return sumPower;
         }
     }
 }

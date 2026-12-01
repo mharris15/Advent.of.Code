@@ -1,21 +1,15 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
     /// <summary>
-    /// Day 3: Gear Ratios: https://adventofcode.com/2023/day/3
+    /// Day Link: https://adventofcode.com/2023/day/3
     /// </summary>
     [Advent("Gear Ratios", Difficulty.Medium)]
-    public class Day3 : Day
+    internal sealed class Day3 : Day
     {
-       public static Point[] Diagonals { get; } =
-        {
+        public static Point[] Diagonals { get; } =
+         {
             new Point(0, 1),
             new Point(1, 0),
             new Point(0, -1),
@@ -42,13 +36,12 @@ namespace Advent.of.Code._2023
             }
             return map;
         }
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             var width = input[0].Length;
             var height = input.Length;
 
-
-            var map = MapGenerator(width,height,input);
+            var map = MapGenerator(width, height, input);
 
             var runningTotal = 0;
             var currentNumber = 0;
@@ -56,7 +49,6 @@ namespace Advent.of.Code._2023
 
             for (var y = 0; y < height; y++)
             {
-
                 void EndCurrentNumber()
                 {
                     if (currentNumber != 0 && hasNeighboringSymbol)
@@ -99,9 +91,9 @@ namespace Advent.of.Code._2023
 
                 EndCurrentNumber();
             }
-            Console.WriteLine("Part 1: " + runningTotal);
+            return runningTotal;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             var width = input[0].Length;
             var height = input.Length;
@@ -183,10 +175,7 @@ namespace Advent.of.Code._2023
                 }
             }
 
-            Console.WriteLine("Part 2: " + runningTotal);
+            return runningTotal;
         }
     }
 }
-
-
-

@@ -1,11 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
@@ -13,7 +6,7 @@ namespace Advent.of.Code._2023
     /// Day Link: https://adventofcode.com/2023/day/11
     /// </summary>
     [Advent("Cosmic Expansion", Difficulty.Medium)]
-    public class Day11 : Day
+    internal sealed class Day11 : Day
     {
         public record GalaxyMap(IList<Vector> Galaxies)
         {
@@ -40,7 +33,8 @@ namespace Advent.of.Code._2023
                     var rowOffset = rowsToAdd.Count(r => r <= row) * (expansionMultiplier - 1);
                     for (var col = 0; col < lines[0].Length; col++)
                     {
-                        if (lines[row][col] != '#') continue;
+                        if (lines[row][col] != '#')
+                            continue;
 
                         var colOffset = colsToAdd.Count(c => c <= col) * (expansionMultiplier - 1);
                         galaxies.Add(new Vector(row + rowOffset, col + colOffset));
@@ -59,18 +53,16 @@ namespace Advent.of.Code._2023
             public long NumberSteps { get; } = Math.Abs(Row) + Math.Abs(Col);
         }
 
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             var map = GalaxyMap.FromInput(input);
-         
 
-            Console.WriteLine("Part 1: " + map.SumOfShortestDistances().ToString());
-            
+            return map.SumOfShortestDistances().ToString();
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             var map = GalaxyMap.FromInput(input.ToArray(), long.Parse("1000000"));
-            Console.WriteLine("Part 2: " + map.SumOfShortestDistances().ToString());
+            return map.SumOfShortestDistances().ToString();
         }
     }
 }

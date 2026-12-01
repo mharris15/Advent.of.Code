@@ -1,21 +1,14 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2023
 {
-
     /// <summary>
-    /// Day 1: Trebuchet?!: https://adventofcode.com/2023/day/1
+    /// Day Link: https://adventofcode.com/2023/day/1
     /// </summary>
-
     [Advent("Trebuchet?!", Difficulty.Easy)]
-    public class Day1 : Day
+    internal sealed class Day1 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             int CalibrationValue = 0;
             foreach (string line in input)
@@ -23,9 +16,9 @@ namespace Advent.of.Code._2023
                 List<char> calibrationValues = line.Where(char.IsDigit).ToList();
                 CalibrationValue += (10 * int.Parse(calibrationValues[0].ToString())) + int.Parse(calibrationValues[calibrationValues.Count - 1].ToString());
             }
-            Console.WriteLine("Part 1: " + CalibrationValue);
+            return CalibrationValue;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             int CalibrationValue = 0;
             foreach (string line in input)
@@ -34,9 +27,8 @@ namespace Advent.of.Code._2023
                 List<char> calibrationValues = UpdatedLine.Where(char.IsDigit).ToList();
 
                 CalibrationValue += (10 * int.Parse(calibrationValues[0].ToString())) + int.Parse(calibrationValues[calibrationValues.Count - 1].ToString());
-
             }
-            Console.WriteLine("Part 2: " + CalibrationValue);        
+            return CalibrationValue;
         }
     }
 }

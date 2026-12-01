@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2024
 {
@@ -11,17 +6,15 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/9
     /// </summary>
     [Advent("Day Title", Difficulty.Easy)]
-    internal class Day9 : Day
+    internal sealed class Day9 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
-
-            Console.WriteLine("Part 1: ");
+            return null;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
-
-            Console.WriteLine("Part 2: ");
+            return null;
         }
     }
 }

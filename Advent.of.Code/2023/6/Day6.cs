@@ -6,11 +6,11 @@ namespace Advent.of.Code._2023
     /// Day Link: https://adventofcode.com/2023/day/6
     /// </summary>
     [Advent("Wait for It", Difficulty.Easy)]
-    internal class Day6 : Day
+    internal sealed class Day6 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
-            List<int> Times = input[0].Replace("Time:","").Split(" ").Where(x => x != "").Select(y => Int32.Parse(y)).ToList();
+            List<int> Times = input[0].Replace("Time:", "").Split(" ").Where(x => x != "").Select(y => Int32.Parse(y)).ToList();
             List<int> DistanceRecord = input[1].Replace("Distance:", "").Split(" ").Where(x => x != "").Select(y => Int32.Parse(y)).ToList();
             List<int> WaysToWin = new List<int>();
 
@@ -21,26 +21,26 @@ namespace Advent.of.Code._2023
                 {
                     if (j != 0)
                     {
-                        int raceTime = (Times[i] -j) * j;
-                        if (raceTime > DistanceRecord[i]) {
+                        int raceTime = (Times[i] - j) * j;
+                        if (raceTime > DistanceRecord[i])
+                        {
                             wins++;
                         }
-                    }      
+                    }
                 }
                 if (wins > 0)
                 {
                     WaysToWin.Add(wins);
                 }
-
             }
             int ProductWaysToWin = 1;
-            foreach(int win in WaysToWin)
+            foreach (int win in WaysToWin)
             {
                 ProductWaysToWin *= win;
             }
-            Console.WriteLine("Part 1: " + ProductWaysToWin);
+            return ProductWaysToWin;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             var Time = long.Parse(input[0].Replace("Time:", "").Replace(" ", ""));
             var Distance = long.Parse(input[1].Replace("Distance:", "").Replace(" ", ""));
@@ -58,8 +58,7 @@ namespace Advent.of.Code._2023
                 }
             }
 
-            Console.WriteLine("Part 2: " + wins);
+            return wins;
         }
     }
 }
-

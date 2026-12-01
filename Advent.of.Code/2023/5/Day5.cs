@@ -4,12 +4,11 @@ using Advent.of.Code.Attributes;
 namespace Advent.of.Code._2023
 {
     /// <summary>
-    /// If You Give A Seed A Fertilizer: https://adventofcode.com/2023/day/5
+    /// Day Link: https://adventofcode.com/2023/day/5
     /// </summary>
     [Advent("If You Give A Seed A Fertilizer", Difficulty.Hard)]
-    public class Day5 : Day
+    internal sealed class Day5 : Day
     {
-
         string ParseMaps(string line)
         {
             return Regex.Replace(line, @"[^0-9 \n]", "");
@@ -64,10 +63,8 @@ namespace Advent.of.Code._2023
             return output;
         }
 
-
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
-
             List<long> Seeds = ParseMaps(input[0]).Split(" ").Where(x => x != "").Select(y => long.Parse(y)).ToList();
             List<string> SeedToSoil = ParseSpecificMaps(input[1]);
             List<string> SoilToFertilizer = ParseSpecificMaps(input[2]);
@@ -87,15 +84,11 @@ namespace Advent.of.Code._2023
                 var humi = CalculateMapLocation(temp, TemperatureToHumidity);
                 var loc = CalculateMapLocation(humi, HumidityToLocation);
                 Locations.Add(loc);
-
             }
-            Console.WriteLine("Part 1: " + Locations.Min());
-
-
+            return Locations.Min();
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
-
             long Locations = 0;
             List<long> test = new List<long>();
             List<long> Seeds = ParseMaps(input[0]).Split(" ").Where(x => x != "").Select(y => long.Parse(y)).ToList();
@@ -111,7 +104,6 @@ namespace Advent.of.Code._2023
             for (int i = 0; i < Seeds.Count; i += 2)
                 ranges.Add((from: Seeds[i], to: Seeds[i] + Seeds[i + 1] - 1));
 
-
             foreach (var range in ranges)
             {
                 var soil = CalculateMapLocation(range.from, SeedToSoil);
@@ -121,21 +113,13 @@ namespace Advent.of.Code._2023
                 var temp = CalculateMapLocation(light, LightToTemperature);
                 var humi = CalculateMapLocation(temp, TemperatureToHumidity);
                 var loc = CalculateMapLocation(humi, HumidityToLocation);
-                Console.WriteLine("Range from: " + range.from);
-                Console.WriteLine("loc " + loc);
-
                 test.Add(loc);
                 if (loc < Locations || Locations == 0)
                 {
                     Locations = loc;
                 }
             }
-            Console.WriteLine("Part 2: " + test.Min()); 
-        }
-          
+            return test.Min();
         }
     }
-
-
-
-
+}

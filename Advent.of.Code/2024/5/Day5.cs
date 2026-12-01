@@ -1,10 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2024
 {
@@ -12,9 +6,12 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/5
     /// </summary>
     [Advent("Print Queue", Difficulty.Easy)]
-    public class Day5 : Day
+    internal sealed class Day5 : Day
     {
-        protected override void Part1(string[] input)
+        private int _part2Answer;
+
+        // Computes both answers in one pass; Part2 hands back the stored one.
+        protected override object? Part1(string[] input)
         {
             int result = 0;
             int result2 = 0;
@@ -22,16 +19,15 @@ namespace Advent.of.Code._2024
             List<string> updates = new List<string>();
             foreach (var line in input)
             {
-                if(line.Length == 5)
+                if (line.Length == 5)
                     rulesList.Add(line);
                 else
                 {
                     updates.Add(line);
                 }
-
             }
 
-            HashSet<(int, int)> rules = new ();
+            HashSet<(int, int)> rules = new();
             foreach (var rule in rulesList)
             {
                 var parts = rule.Split('|').Select(int.Parse).ToArray();
@@ -41,7 +37,7 @@ namespace Advent.of.Code._2024
 
             Comparer comparer = new Comparer(rules);
 
-            foreach(var update in updates)
+            foreach (var update in updates)
             {
                 bool abidesByRules = true;
                 var numbers = update.Split(',').Select(int.Parse).ToList();
@@ -49,10 +45,9 @@ namespace Advent.of.Code._2024
                 {
                     if (comparer.Compare(numbers[i], numbers[i + 1]) > 0)
                     {
-                        abidesByRules =  false;
+                        abidesByRules = false;
                         numbers.Sort(comparer);
                         result2 += numbers[numbers.Count() / 2];
-
                     }
                 }
 
@@ -60,16 +55,14 @@ namespace Advent.of.Code._2024
                 {
                     result += numbers[numbers.Count() / 2];
                 }
-
             }
-            Console.WriteLine($"Part 1: {result}");
-            Console.WriteLine($"Part 2: {result2}");
+            _part2Answer = result2;
+            return result;
         }
 
-        
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
-
+            return _part2Answer;
         }
 
         class Comparer : IComparer<int>
@@ -91,7 +84,4 @@ namespace Advent.of.Code._2024
             }
         }
     }
-
-
-
 }

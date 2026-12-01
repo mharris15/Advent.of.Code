@@ -1,9 +1,4 @@
 ﻿using Advent.of.Code.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Advent.of.Code._2024
 {
@@ -11,9 +6,9 @@ namespace Advent.of.Code._2024
     /// Day Link: https://adventofcode.com/2024/day/7
     /// </summary>
     [Advent("Bridge Repair", Difficulty.Easy)]
-    internal class Day7 : Day
+    internal sealed class Day7 : Day
     {
-        protected override void Part1(string[] input)
+        protected override object? Part1(string[] input)
         {
             long totalCalibration = 0;
             //var test = "190: 10 19\n3267: 81 40 27\n83: 17 5\n156: 15 6\n7290: 6 8 6 15\n161011: 16 10 13\n192: 17 8 14\n21037: 9 7 18 13\n292: 11 6 16 20";
@@ -27,10 +22,10 @@ namespace Advent.of.Code._2024
                 {
                     totalCalibration += target;
                 }
-            }   
-            Console.WriteLine($"Part 1: {totalCalibration}");
+            }
+            return totalCalibration;
         }
-        protected override void Part2(string[] input)
+        protected override object? Part2(string[] input)
         {
             long totalCalibration = 0;
             foreach (var line in input)
@@ -43,7 +38,7 @@ namespace Advent.of.Code._2024
                     totalCalibration += target;
                 }
             }
-            Console.WriteLine($"Part 2: {totalCalibration}");
+            return totalCalibration;
         }
         bool CanAchieveTarget(long target, long[] numbers, int index, long currentResult, bool isPart2)
         {
@@ -74,7 +69,6 @@ namespace Advent.of.Code._2024
                     return true;
                 }
             }
-
 
             // If neither addition, multiplication, or concat works, return false
             return false;
